@@ -21,7 +21,7 @@ This project is about to containing .NET-representations for our database tables
 
 1. Right-click on `MyProject.Data.Models` and select `Add | New File...`. Add a new file with type `General | Empty Interface` and call it `IDBAdapter`. Then copy & paste this code into created file:
 
- ```objective-c
+ ```csharp
 	using System;
 	using System.Collections.Generic;
 	using System.Linq.Expressions;
@@ -84,7 +84,7 @@ This project is about to containing .NET-representations for our database tables
  * Name of a class should equal your database's table name except C# naming conventions rules. For example if my table inside MySQL database has `translate` name then my representing class should be named as `Translate`.
  * Name of each table's class property should be the same as the table's column name. For example if my table has columns like integer `translate_id` and boolean `is_active` then my class will look like this:
 
- ```objective-c
+ ```csharp
 	namespace MyProject.Data.Models
 	{
 	 	public sealed class Translate
@@ -109,7 +109,7 @@ This project will contain direct database access classes.
 * Add two files to our project using the `General | Empty Class` category:
  * `DBAdapter` class will implement our `IDBAdapter` interface declared in the `MyProject.Data.Models` project. Here is the complete code which you can use right out of a box:
 
- ```objective-c
+ ```csharp
 	using System;
 	using System.Collections.Generic;
 	using System.Linq;
@@ -199,7 +199,7 @@ This project will contain direct database access classes.
  ```
  * `DB` class will contain mapping schema for all of your tables you've described inside the `MyProject.Data.Models` project. Please do not forget to add new mapping code in this class if you add a new tables representations. Mapping code example for our `translate` table is here:
  
- ```objective-c
+ ```csharp
 	using LinqToDB.Data;
 	using MyProject.Data.Models;
 	
@@ -246,7 +246,7 @@ Let's create the new service called `Utils` for accessing our `translate` databa
 * Right-click on `References` inside the project and add reference to the `MyProject.Data.Models` project.
 * Add new empty interface called `IUtilsService` and describe it like this:
 
- ```objective-c
+ ```csharp
 	using MyProject.Data.Models;
 	
 	namespace MyProject.Domain
@@ -264,7 +264,7 @@ Let's create the new service called `Utils` for accessing our `translate` databa
 
 * Add new empty class called `UtilsService` implementing the interface we have created a moment ago. Here is the implementation:
 
- ```objective-c
+ ```csharp
 	using MyProject.Data.Models;
 	
 	namespace MyProject.Domain
@@ -299,7 +299,7 @@ This is our REST-based web server. It will provide our application's functionali
  * `SimpleInjector.Integration.WebApi` - injection package specific for the Web Api projects.
 * Open the `Web.config` file and add the following code right after the root `<configuration>` opening tag (do not forget to set valid port, username and password inside this code):
 
- ```objective-c
+ ```csharp
  	...
 	<configuration>
 		<connectionStrings>
@@ -313,7 +313,7 @@ This is our REST-based web server. It will provide our application's functionali
 
 * Open the `Global.asax/Global.asax.cs` file and configure it like this:
 	
-	```objective-c
+	```csharp
 	using System.Web;
 	using System.Web.Http;
 	using Newtonsoft.Json;
@@ -340,7 +340,7 @@ This is our REST-based web server. It will provide our application's functionali
 	
 * Open the `App_Start/WebApiConfig.cs` file. Its `Register` method should contain all dependencies you are planning to use, for our project we should use our services. This class implementation may look like this:
 
-	```objective-c
+	```csharp
 	using System.Web.Http;
 	using MyProject.Data.DAL;
 	using MyProject.Data.Models;
@@ -426,7 +426,7 @@ Project structure:
 
 #### UtilsController.cs
 
-```objective-c
+```csharp
 using System.Web.Http;
 using MyProject.Data.Models;
 using MyProject.Domain;
@@ -463,7 +463,7 @@ namespace MyProject.Web
 
 #### ErrorData.cs
 
-```objective-c
+```csharp
 namespace MyProject.Web
 {
 	public sealed class ErrorData : IResponseData
@@ -482,7 +482,7 @@ namespace MyProject.Web
 
 #### ErrorMessage.cs
 
-```objective-c
+```csharp
 using System;
 using System.Collections.Generic;
 using MyProject.Web.App_GlobalResources;
@@ -511,7 +511,7 @@ namespace MyProject.Web
 
 #### BaseRequest.cs
 
-```objective-c
+```csharp
 namespace MyProject.Web
 {
 	public abstract class BaseRequest : IRequest
@@ -548,7 +548,7 @@ namespace MyProject.Web
 
 #### IRequest.cs
 
-```objective-c
+```csharp
 namespace MyProject.Web
 {
 	public interface IRequest
@@ -560,7 +560,7 @@ namespace MyProject.Web
 
 #### BaseResponse.cs
 
-```objective-c
+```csharp
 namespace MyProject.Web
 {
 	public class BaseResponse : IResponse
@@ -573,7 +573,7 @@ namespace MyProject.Web
 
 #### IResponse.cs
 
-```objective-c
+```csharp
 namespace MyProject.Web
 {
 	public interface IResponse
@@ -586,7 +586,7 @@ namespace MyProject.Web
 
 #### IResponseData.cs
 
-```objective-c
+```csharp
 namespace MyProject.Web
 {
 	public interface IResponseData { }
@@ -595,7 +595,7 @@ namespace MyProject.Web
 
 #### TranslateRequest.cs
 
-```objective-c
+```csharp
 namespace MyProject.Web
 {
 	public class TranslateRequest : BaseRequest
@@ -612,7 +612,7 @@ namespace MyProject.Web
 
 #### TranslateResponseData.cs
 
-```objective-c
+```csharp
 using MyProject.Data.Models;
 
 namespace MyProject.Web
