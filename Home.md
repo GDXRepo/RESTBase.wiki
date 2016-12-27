@@ -8,7 +8,7 @@ In this tutorial we will create fully-functional well-organized REST-based Web A
 
 ## Solution Structure
 
-1. Create a new solution. In Xamarin Studio you should choose your project type. Select `Other | .NET | Library`. Call your solution as your entire idea name (`MyProject` for example) and then set your project's name to `MyProject.Domain`). This project will contain services, we'll talk about it later.
+1. At first we should create a new solution. In Xamarin Studio you should choose your project type. Select `Other | .NET | Library`. Call your solution as your entire idea name (`MyProject` for example) and then set your project's name to `MyProject.Domain`). This project will contain services, we'll talk about it later.
 2. Right-click on a solution, select `Add | Add Solution Folder`, call it `Data`.
 3. Right-click on this folder, select `Add | Add New Project`. Choose type `Other | .NET | Library` and call it `MyProject.Data.Models`. This project will contain .NET-representations of our database tables.
 4. Repeat step 3 to add another project but call it `MyProject.Data.DAL` instead. This project will contain Data Access Layer with direct access to our database.
@@ -19,7 +19,7 @@ In this tutorial we will create fully-functional well-organized REST-based Web A
 ### MyProject.Data.Models
 This project is about to containing .NET-representations for our database tables. Also we will add a public interface which can get access to a database.
 
-1. Right-click on `MyProject.Data.Models` and select `Add | New File...`. Add a new file with type `General | Empty Interface` and call it `IDBAdapter`. Then copy & paste this code into created file:
+1. Right-click on `MyProject.Data.Models` and select `Add | New File...`. Select `General | Empty Interface` type and call your interface `IDBAdapter`. Then copy & paste this code into created file:
 
  ```csharp
 	using System;
