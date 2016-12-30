@@ -118,7 +118,7 @@ This project will contain direct database access classes.
 		/// <summary>
 		/// Encapsulates database table schemas mapping.
 		/// </summary>
-		public class DBConnection : DataConnection
+		public sealed class DBConnection : DataConnection
 		{
 			static DBConnection() {
 				var fmb = LinqToDB.Mapping.MappingSchema.Default.GetFluentMappingBuilder();
