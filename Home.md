@@ -103,8 +103,7 @@ This project will contain direct database access classes.
 1. At first, right-click on `Packages` inside the project and select `Add Packages`. Install the following packages:
  1. Type `linq2db` in a search field, mark checkbox for this package and install it.
  * Install `linq2db.Core` package.
- * Then add `linq` package that is referencing to your database engine (for example, for MySQL install the `LINQ to MySQL` package).
- * Then add (if not already added) ADO.NET driver for your database engine (for MySQL it is `MySQL.Data`).
+ * Then add `linq` package that is referencing to your database engine (for example, for MySQL install the `LINQ to MySQL` package). This will also automatically install additional ADO.NET driver for your database engine (for MySQL it will be `MySQL.Data`, for example).
 * Right-click on `References` inside the project and select `Edit References`. Using search field find the `MyProject.Data.Models` project we've configured a bit earlier and add reference to it. 
 * Add two files to our project using the `General | Empty Class` category:
  * `DBConnection` class will contain mapping schema for all of your tables you've described inside the `MyProject.Data.Models` project. Please do not forget to add new mapping code in this class if you add a new tables representations. Mapping code example for our `translate` table is here:
