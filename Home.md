@@ -122,7 +122,7 @@ This project will contain direct database access classes.
 		{
 			public IEnumerable<T> GetAll<T>() where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBAdapter())
 				{
 					return db.GetTable<T>().ToList();
 				}
@@ -130,7 +130,7 @@ This project will contain direct database access classes.
 	
 			public T GetFirstOrDefault<T>(Expression<Func<T, bool>> predicate) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBAdapter())
 				{
 					return db.GetTable<T>().FirstOrDefault(predicate);
 				}
@@ -138,7 +138,7 @@ This project will contain direct database access classes.
 	
 			public IEnumerable<T> GetWhere<T>(Expression<Func<T, bool>> predicate) where T : class
 			{
-				using (var db = new DB()) 
+				using (var db = new DBAdapter()) 
 				{
 					return db.GetTable<T>().Where(predicate).ToList();
 				}
@@ -146,7 +146,7 @@ This project will contain direct database access classes.
 	
 			public void Insert<T>(T item) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBAdapter())
 				{
 					db.Insert(item);
 				}
@@ -154,7 +154,7 @@ This project will contain direct database access classes.
 	
 			public void Update<T>(T item) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBAdapter())
 				{
 					db.Update(item);
 				}
@@ -162,7 +162,7 @@ This project will contain direct database access classes.
 	
 			public void Delete<T>(T item) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBAdapter())
 				{
 					db.Delete(item);
 				}
