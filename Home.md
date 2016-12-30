@@ -107,96 +107,6 @@ This project will contain direct database access classes.
  * Also I recommend to install `linq2db.Core` package.
 * Right-click on `References` inside the project and select `Edit References`. Using search field find the `MyProject.Data.Models` project we've configured a bit earlier and add reference to it. 
 * Add two files to our project using the `General | Empty Class` category:
- * `DBAdapter` class will implement our `IDBAdapter` interface declared in the `MyProject.Data.Models` project. Here is the complete code which you can use right out of a box:
-
- ```csharp
-	using System;
-	using System.Collections.Generic;
-	using System.Linq;
-	using System.Linq.Expressions;
-	using LinqToDB;
-	
-	namespace MyProject.Data.DAL
-	{
-		public class DBAdapter : Models.IDBAdapter
-		{
-			public IEnumerable<T> GetAll<T>() where T : class
-			{
-				using (var db = new DBAdapter())
-				{
-					return db.GetTable<T>().ToList();
-				}
-			}
-	
-			public T GetFirstOrDefault<T>(Expression<Func<T, bool>> predicate) where T : class
-			{
-				using (var db = new DBAdapter())
-				{
-					return db.GetTable<T>().FirstOrDefault(predicate);
-				}
-			}
-	
-			public IEnumerable<T> GetWhere<T>(Expression<Func<T, bool>> predicate) where T : class
-			{
-				using (var db = new DBAdapter()) 
-				{
-					return db.GetTable<T>().Where(predicate).ToList();
-				}
-			}
-	
-			public void Insert<T>(T item) where T : class
-			{
-				using (var db = new DBAdapter())
-				{
-					db.Insert(item);
-				}
-			}
-	
-			public void Update<T>(T item) where T : class
-			{
-				using (var db = new DBAdapter())
-				{
-					db.Update(item);
-				}
-			}
-	
-			public void Delete<T>(T item) where T : class
-			{
-				using (var db = new DBAdapter())
-				{
-					db.Delete(item);
-				}
-			}
-	
-			#region IDisposable Support
-			bool disposedValue; // To detect redundant calls
-	
-			protected virtual void Dispose(bool disposing)
-			{
-				if (!disposedValue)
-				{
-					if (disposing)
-					{
-						// dispose managed state (managed objects).
-					}
-					// free unmanaged resources (unmanaged objects) and override a finalizer below.
-					// set large fields to null.
-					disposedValue = true;
-				}
-			}
-	
-			// This code added to correctly implement the disposable pattern.
-			public void Dispose()
-			{
-				// Do not change this code. Put cleanup code in Dispose(bool disposing) above.
-				Dispose(true);
-				// uncomment the following line if the finalizer is overridden above.
-				// GC.SuppressFinalize(this);
-			}
-			#endregion
-		}
-	}
- ```
  * `DB` class will contain mapping schema for all of your tables you've described inside the `MyProject.Data.Models` project. Please do not forget to add new mapping code in this class if you add a new tables representations. Mapping code example for our `translate` table is here:
  
  ```csharp
@@ -232,6 +142,96 @@ This project will contain direct database access classes.
 			public DB() : base("DBConfig") { // this string is important, do not change it
 				
 			}
+		}
+	}
+ ```
+ * `DBAdapter` class will implement our `IDBAdapter` interface declared in the `MyProject.Data.Models` project. Here is the complete code which you can use right out of a box:
+
+ ```csharp
+	using System;
+	using System.Collections.Generic;
+	using System.Linq;
+	using System.Linq.Expressions;
+	using LinqToDB;
+	
+	namespace MyProject.Data.DAL
+	{
+		public class DBAdapter : Models.IDBAdapter
+		{
+			public IEnumerable<T> GetAll<T>() where T : class
+			{
+				using (var db = new DB())
+				{
+					return db.GetTable<T>().ToList();
+				}
+			}
+	
+			public T GetFirstOrDefault<T>(Expression<Func<T, bool>> predicate) where T : class
+			{
+				using (var db = new DB())
+				{
+					return db.GetTable<T>().FirstOrDefault(predicate);
+				}
+			}
+	
+			public IEnumerable<T> GetWhere<T>(Expression<Func<T, bool>> predicate) where T : class
+			{
+				using (var db = new DB()) 
+				{
+					return db.GetTable<T>().Where(predicate).ToList();
+				}
+			}
+	
+			public void Insert<T>(T item) where T : class
+			{
+				using (var db = new DB())
+				{
+					db.Insert(item);
+				}
+			}
+	
+			public void Update<T>(T item) where T : class
+			{
+				using (var db = new DB())
+				{
+					db.Update(item);
+				}
+			}
+	
+			public void Delete<T>(T item) where T : class
+			{
+				using (var db = new DB())
+				{
+					db.Delete(item);
+				}
+			}
+	
+			#region IDisposable Support
+			bool disposedValue; // To detect redundant calls
+	
+			protected virtual void Dispose(bool disposing)
+			{
+				if (!disposedValue)
+				{
+					if (disposing)
+					{
+						// dispose managed state (managed objects).
+					}
+					// free unmanaged resources (unmanaged objects) and override a finalizer below.
+					// set large fields to null.
+					disposedValue = true;
+				}
+			}
+	
+			// This code added to correctly implement the disposable pattern.
+			public void Dispose()
+			{
+				// Do not change this code. Put cleanup code in Dispose(bool disposing) above.
+				Dispose(true);
+				// uncomment the following line if the finalizer is overridden above.
+				// GC.SuppressFinalize(this);
+			}
+			#endregion
 		}
 	}
  ```
