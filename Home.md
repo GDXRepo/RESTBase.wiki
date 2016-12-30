@@ -107,7 +107,7 @@ This project will contain direct database access classes.
  * Also I recommend to install `linq2db.Core` package.
 * Right-click on `References` inside the project and select `Edit References`. Using search field find the `MyProject.Data.Models` project we've configured a bit earlier and add reference to it. 
 * Add two files to our project using the `General | Empty Class` category:
- * `DB` class will contain mapping schema for all of your tables you've described inside the `MyProject.Data.Models` project. Please do not forget to add new mapping code in this class if you add a new tables representations. Mapping code example for our `translate` table is here:
+ * `DBConnection` class will contain mapping schema for all of your tables you've described inside the `MyProject.Data.Models` project. Please do not forget to add new mapping code in this class if you add a new tables representations. Mapping code example for our `translate` table is here:
  
  ```csharp
 	using LinqToDB.Data;
@@ -118,9 +118,9 @@ This project will contain direct database access classes.
 		/// <summary>
 		/// Encapsulates database table schemas mapping.
 		/// </summary>
-		public class DB : DataConnection
+		public class DBConnection : DataConnection
 		{
-			static DB() {
+			static DBConnection() {
 				var fmb = LinqToDB.Mapping.MappingSchema.Default.GetFluentMappingBuilder();
 	
 				/* Custom column names example:
@@ -139,7 +139,7 @@ This project will contain direct database access classes.
 				   .HasIdentity(x => x.translate_id); // identity field
 			}
 	
-			public DB() : base("DBConfig") { // this string is important, do not change it
+			public DBConnection() : base("DBConfig") { // this string is important, do not change it
 				
 			}
 		}
@@ -160,7 +160,7 @@ This project will contain direct database access classes.
 		{
 			public IEnumerable<T> GetAll<T>() where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBConnection())
 				{
 					return db.GetTable<T>().ToList();
 				}
@@ -168,7 +168,7 @@ This project will contain direct database access classes.
 	
 			public T GetFirstOrDefault<T>(Expression<Func<T, bool>> predicate) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBConnection())
 				{
 					return db.GetTable<T>().FirstOrDefault(predicate);
 				}
@@ -176,7 +176,7 @@ This project will contain direct database access classes.
 	
 			public IEnumerable<T> GetWhere<T>(Expression<Func<T, bool>> predicate) where T : class
 			{
-				using (var db = new DB()) 
+				using (var db = new DBConnection()) 
 				{
 					return db.GetTable<T>().Where(predicate).ToList();
 				}
@@ -184,7 +184,7 @@ This project will contain direct database access classes.
 	
 			public void Insert<T>(T item) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBConnection())
 				{
 					db.Insert(item);
 				}
@@ -192,7 +192,7 @@ This project will contain direct database access classes.
 	
 			public void Update<T>(T item) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBConnection())
 				{
 					db.Update(item);
 				}
@@ -200,7 +200,7 @@ This project will contain direct database access classes.
 	
 			public void Delete<T>(T item) where T : class
 			{
-				using (var db = new DB())
+				using (var db = new DBConnection())
 				{
 					db.Delete(item);
 				}
