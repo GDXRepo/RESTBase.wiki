@@ -119,7 +119,8 @@ This project will contain direct database access classes.
 		/// </summary>
 		public sealed class DBConnection : DataConnection
 		{
-			static DBConnection() {
+			static DBConnection() 
+			{
 				var fmb = LinqToDB.Mapping.MappingSchema.Default.GetFluentMappingBuilder();
 	
 				/* Custom column names example:
@@ -138,7 +139,8 @@ This project will contain direct database access classes.
 				   .HasIdentity(x => x.translate_id); // identity field
 			}
 	
-			public DBConnection() : base("DBConfig") { // this string is important, do not change it
+			public DBConnection() : base("DBConfig") // this string is important, do not change it
+			{
 				
 			}
 		}
