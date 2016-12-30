@@ -637,13 +637,15 @@ namespace MyProject.Web
 
 1. `"Message":"An error has occurred.","ExceptionMessage":"","ExceptionType":"System.TypeLoadException"`
 
-	This may occur only when working on Mac with Xamarin Studio. You need to copy & paste `MySql.Data.dll` to the `Web` project `bin` folder. Exact paths are:
+	This may occur only when working on Mac with Xamarin Studio. You need to copy & paste `MySql.Data.dll` to the `Web` project's `bin` folder. Step-by-step:
 	* Copy this file: 
 	
 		`{SOLUTION_ROOT}/packages/MySql.Data.<your_package_version>/lib/<latest_net_version_folder>/MySql.Data.dll`
 	
-	* Paste this DLL here:
+	* Paste it here:
 		
 		`{SOLUTION_ROOT}/MyProject.Web/bin`
 		
-2. `test`
+2. `"Message":"An error has occurred.","ExceptionMessage":"Unable to connect to any of the specified MySQL hosts."`
+
+	Just check that our MAMP server is active.
