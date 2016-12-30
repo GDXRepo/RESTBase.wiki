@@ -328,7 +328,7 @@ This is our REST-based web server. It will provide our application's functionali
 				var config = GlobalConfiguration.Configuration;
 				var json = config.Formatters.JsonFormatter;
 				// configure date strings format to ISO-8601
-				json.SerializerSettings.DateFormatString = "YYYY-MM-ddTHH:mm:ssZ";
+				json.SerializerSettings.DateFormatString = "yyyy-MM-ddTHH:mm:ssZ";
 				json.SerializerSettings.DefaultValueHandling = DefaultValueHandling.IgnoreAndPopulate;
 				// remove XML formatter to support only JSON requests
 				config.Formatters.Remove(config.Formatters.XmlFormatter);
