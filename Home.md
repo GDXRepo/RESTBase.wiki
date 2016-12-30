@@ -635,7 +635,15 @@ namespace MyProject.Web
 
 ### Troubleshooting
 
-**Q:** `"Message":"An error has occurred.","ExceptionMessage":"","ExceptionType":"System.TypeLoadException"`
-**A:** This may occur only when working on Mac with Xamarin Studio. You need to copy & paste `MySql.Data.dll` to the `Web` project `bin` folder. Exact paths are:
-* Copy: `{SOLUTION_ROOT}/packages/MySql.Data.<your_package_version>/lib/<latest_net_version_folder>/MySql.Data.dll`
-* Paste this DLL here: `{SOLUTION_ROOT}/MyProject.Web/bin`
+1. `"Message":"An error has occurred.","ExceptionMessage":"","ExceptionType":"System.TypeLoadException"`
+
+	This may occur only when working on Mac with Xamarin Studio. You need to copy & paste `MySql.Data.dll` to the `Web` project `bin` folder. Exact paths are:
+	* Copy this file: 
+	
+		`{SOLUTION_ROOT}/packages/MySql.Data.<your_package_version>/lib/<latest_net_version_folder>/MySql.Data.dll`
+	
+	* Paste this DLL here:
+		
+		`{SOLUTION_ROOT}/MyProject.Web/bin`
+		
+2. `test`
