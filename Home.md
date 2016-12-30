@@ -633,7 +633,7 @@ namespace MyProject.Web
 }
 ```
 
-### Troubleshooting
+## Troubleshooting
 
 1. `"Message":"An error has occurred.","ExceptionMessage":"","ExceptionType":"System.TypeLoadException"`
 
