@@ -307,7 +307,7 @@ This is our REST-based web server. It will provide our application's functionali
 			<!-- This is connection string specific for the MySQL database, 
 				 change it for another database if necessary (valid connection 
 				 string can be easily found by Google Search) -->
-			<add name="DBConnect" connectionString="Server=localhost;Port=YourMAMPDatabasePort;Database=YourDatabaseName;Uid=YourMAMPDatabaseUsername;Pwd=YourMAMPDatabasePassword;" providerName="MySql.Data.MySqlClient" />
+			<add name="DBConfig" connectionString="Server=localhost;Port=YourMAMPDatabasePort;Database=YourDatabaseName;Uid=YourMAMPDatabaseUsername;Pwd=YourMAMPDatabasePassword;" providerName="MySql.Data.MySqlClient" />
 		</connectionStrings>
 	...
  ```
